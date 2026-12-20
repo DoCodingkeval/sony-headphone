@@ -1,0 +1,573 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&display=swap');
+
+*,
+*::before,
+*::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --clr-white: #FFFFFF;
+    --clr-white-20: rgba(255, 255, 255, 0.2);
+    --clr-white-50: rgba(255, 255, 255, 0.5);
+    --clr-text: #242424;
+    --clr-blue: #445F70;
+    --clr-darkblue: #1E3A4D;
+    --clr-silver: #666564;
+    --clr-darksilver: #999794;
+    --clr-gray: #444648;
+    --clr-black: #1E1F20;
+    --font-space-grotesk: "Space Grotesk", sans-serif;
+}
+
+body {
+    font-family: var(--font-space-grotesk);
+}
+
+button,
+a {
+    font-family: inherit;
+}
+
+a {
+    text-decoration: none;
+}
+
+button {
+    border: none;
+    cursor: pointer;
+}
+
+:where(button, a):focus-visible {
+    outline-offset: 3px;
+    outline-color: var(--clr-white-20);
+    transition: none;
+}
+
+img,
+svg {
+    display: block;
+    max-width: 100%;
+}
+
+ul,
+ol {
+    list-style: none;
+}
+
+.main .site-loader {
+    position: fixed;
+    inset: 0;
+    background-color: color-mix(in srgb, var(--clr-darkblue) 30%, transparent);
+    backdrop-filter: blur(150px);
+    display: grid;
+    place-content: center;
+    z-index: 2;
+    clip-path: inset(0);
+    will-change: clip-path;
+    transition: clip-path 0.8s ease-in-out;
+}
+
+.main .site-loader .logo {
+    clip-path: inset(0);
+    transition: clip-path 0.8s ease-in-out;
+}
+
+.main .site-main .container {
+    margin-inline: auto;
+    width: min(100% - 40px, 1360px);
+}
+
+.main .site-main {
+    position: relative;
+    width: 100%;
+    min-height: 100svh;
+    min-height: 100dvh;
+    background: radial-gradient(var(--clr-blue) 0%, var(--clr-darkblue) 100%);
+    isolation: isolate;
+    overflow: clip;
+}
+
+.main .site-main::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-color: var(--bg-color);
+    z-index: -1;
+    transition: background-color 0.8s ease-in-out;
+}
+
+/* ================================================
+HEADER
+================================================ */
+
+.site-main .site-header {
+    position: sticky;
+    top: 12px;
+    left: 0;
+    flex: 0 0 100%;
+    max-width: 100%;
+    width: 100%;
+    z-index: 10;
+}
+
+.site-main .site-header .header-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.site-main .site-header .header-wrapper .menu-btn {
+    position: relative;
+    overflow: clip;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background-color: var(--clr-white-20);
+    text-transform: uppercase;
+    font-size: 14px;
+    height: 34px;
+    border: 1px solid var(--clr-white-50);
+    line-height: 1;
+    padding: 6px 12px;
+    border-radius: 20px;
+    color: var(--clr-white);
+}
+
+.site-main .site-header .header-wrapper .menu-btn .icon {
+    flex-shrink: 0;
+}
+
+.site-main .navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    background-color: var(--clr-white-20);
+    backdrop-filter: blur(150px);
+    padding: clamp(16px, 2.5vw, 38px) clamp(20px, 3.2vw, 48px);
+    border-radius: 16px;
+    z-index: 1;
+    transition: opacity 0.8s ease-in-out, transform 0.8s ease-in-out;
+    transform-origin: top left;
+    opacity: 0;
+    overflow: hidden;
+    visibility: hidden;
+}
+
+.site-main .navbar.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.site-main .navbar ul :where(*>:not(:last-of-type)) {
+    margin-block-end: clamp(18px, 1.8vw, 28px);
+    line-height: 1;
+}
+
+.site-main .navbar ul li a {
+    position: relative;
+    color: var(--clr-white);
+    font-size: clamp(18px, 1.8vw, 28px);
+}
+
+.site-main .navbar ul li a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    border-top: 4px solid var(--clr-white-50);
+    transform: scale(0);
+    translate: 0 6px;
+    transition: all 0.5s ease-in-out;
+}
+
+.site-main .navbar ul li a:hover::after {
+    transform: scale(1);
+}
+
+.site-main .site-header .header-wrapper .site-logo {
+    display: inline-block;
+    height: 20px;
+}
+
+.site-main .site-header .header-wrapper .site-logo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.site-main .site-header .header-wrapper .btn-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background-color: var(--clr-white-20);
+    border: 1px solid var(--clr-white-50);
+    border-radius: 20px;
+    padding: 6px 8px;
+    height: 34px;
+}
+
+.site-main .site-header .header-wrapper .btn-wrapper .btn {
+    display: grid;
+    background-color: inherit;
+    color: var(--clr-white);
+}
+
+.site-main .headphone-page .headphone-wrapper {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    column-gap: 6px;
+    min-height: calc(100svh - 46px);
+    min-height: calc(100dvh - 46px);
+}
+
+.site-main .headphone-page .color-panel {
+    display: grid;
+    place-content: center;
+    gap: 20px;
+    background-color: var(--clr-white-20);
+    border: 1px solid var(--clr-white-50);
+    border-radius: 30px;
+    backdrop-filter: blur(12px);
+    padding: 16px 12px;
+}
+
+.site-main .headphone-page .color-panel .btn {
+    width: 32px;
+    height: 32px;
+    box-shadow: inset 0 0 0 4px var(--clr-white-20);
+    border-radius: clamp(4px, 0.75vw, 8px);
+    transform: rotate(45deg);
+    transition: box-shadow 0.4s ease-in-out;
+}
+
+.site-main .headphone-page .color-panel .btn.active {
+    box-shadow: inset 0 0 0 4px var(--clr-white);
+}
+
+.site-main .headphone-page .color-panel .btn.blue-btn {
+    background-color: var(--clr-blue);
+}
+
+.site-main .headphone-page .color-panel .btn.silver-btn {
+    background-color: var(--clr-silver);
+}
+
+.site-main .headphone-page .color-panel .btn.black-btn {
+    background-color: var(--clr-black);
+}
+
+.site-main .headphone-page .variant-panel {
+    display: grid;
+    gap: 16px;
+}
+
+.site-main .headphone-page .title-wrapper {
+    position: relative;
+    flex: 1;
+    min-width: 0;
+    display: grid;
+    place-items: center;
+    text-align: center;
+}
+
+.site-main .headphone-page .title-wrapper .headphone-shape {
+    position: absolute;
+    inset: 50% auto auto 50%;
+    transform: translate(-50%, -50%);
+    width: min(100vw, 980px);
+    aspect-ratio: 2 / 1;
+    height: auto;
+    border-radius: clamp(8vw, 16vw, 20vw);
+    backdrop-filter: blur(100px);
+    z-index: -1;
+    pointer-events: none;
+}
+
+.site-main .headphone-page .title-wrapper .headphone-shape::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background-image:
+        repeating-linear-gradient(0deg,
+            transparent 0 49px,
+            rgba(255, 255, 255, 0.2) 49px 50px),
+        repeating-linear-gradient(90deg,
+            transparent 0 49px,
+            rgba(255, 255, 255, 0.2) 49px 50px);
+    opacity: 0.3;
+}
+
+.site-main .headphone-page .bottom-row .navigation-btns {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.site-main .headphone-page .bottom-row .navigation-btns .btn {
+    height: 36px;
+    border-radius: 6px;
+    display: grid;
+    place-content: center;
+    background-color: var(--clr-white);
+    padding: 4px 16px;
+}
+
+.site-main .headphone-page .bottom-row .navigation-btns .btn.prev-btn {
+    transform: skewY(1deg);
+}
+
+.site-main .headphone-page .bottom-row .navigation-btns .btn.next-btn {
+    transform: skewY(-1deg);
+}
+
+.site-main .headphone-page .title-wrapper .title,
+.site-main .headphone-page .title-wrapper .headphone-image {
+    grid-area: 1 / 1;
+}
+
+.site-main .headphone-page .title-wrapper .headphone-image {
+    pointer-events: none;
+    transition: transform 0.8s ease-in-out;
+    transform: translateX(var(--right, 0px)) scale(0.085);
+}
+
+.site-main .headphone-page .title-wrapper .headphone-image.headphone-blue {
+    translate: 0 -80px;
+    transition: transform 0.8s ease-in-out, translate 0.8s ease-in-out;
+}
+
+.site-main .headphone-page .title-wrapper .headphone-image.headphone-white {
+    translate: 0 -2px;
+    transition: transform 0.8s ease-in-out, translate 0.8s ease-in-out;
+}
+
+.site-main .headphone-page .title-wrapper .headphone-image.headphone-black {
+    translate: 0 77px;
+    transition: transform 0.8s ease-in-out, translate 0.8s ease-in-out;
+}
+
+.site-main .headphone-page .title-wrapper .headphone-image.active {
+    pointer-events: auto;
+    transform: none;
+    translate: 0 0;
+}
+
+.site-main .headphone-page .title-wrapper .headphone-image img {
+    width: clamp(340px, 60vw, 540px);
+    height: auto;
+    object-fit: contain;
+}
+
+.site-main .headphone-page .variant-panel .variant-card {
+    display: grid;
+    place-items: center;
+    border-radius: clamp(6px, 1vw, 14px);
+    padding: 5px 6px 7px;
+    width: 62px;
+    height: 62px;
+    box-shadow: inset 0 0 0 4px var(--clr-white-20);
+    background: linear-gradient(var(--clr-white) 0%, var(--clr-white) 10%, transparent);
+    transition: box-shadow 0.8s ease-in-out;
+}
+
+.site-main .headphone-page .variant-panel .variant-card.active {
+    box-shadow: inset 0 0 0 4px var(--clr-white);
+}
+
+.site-main .headphone-page .bottom-row {
+    flex: 0 0 100%;
+    max-width: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    color: var(--clr-white);
+}
+
+.site-main .headphone-page .bottom-row .headphone-content,
+.site-main .headphone-page .bottom-row .headphone-description {
+    flex: 1;
+}
+
+.site-main .headphone-page .bottom-row .serial-num {
+    display: inline-block;
+    text-transform: uppercase;
+}
+
+.site-main .headphone-page .bottom-row .headphone-content h2 {
+    text-transform: capitalize;
+    font-weight: 600;
+    font-size: 22px;
+    clip-path: inset(0 0 100% 0);
+    max-height: 0;
+    transition: clip-path 0.8s ease-in-out, max-height 0.8s ease-in-out;
+}
+
+.site-main .headphone-page .bottom-row .headphone-content h2.active {
+    clip-path: inset(0 0 0 0);
+}
+
+.site-main .headphone-page .bottom-row .headphone-content .buy-now-btn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--clr-white);
+    background-color: var(--clr-white-20);
+    backdrop-filter: blur(12px);
+    margin-block-start: 10px;
+    text-transform: capitalize;
+    font-size: 14px;
+    font-weight: 500;
+    border-radius: 20px;
+    padding-inline: 16px 4px;
+    border: 1px solid var(--clr-white-50);
+}
+
+.site-main .headphone-page .bottom-row .headphone-content .buy-now-btn .text {
+    border-top-left-radius: inherit;
+    border-bottom-left-radius: inherit;
+    padding-block: 7px 10px;
+}
+
+.site-main .headphone-page .bottom-row .headphone-content .buy-now-btn .icon {
+    background-color: var(--clr-white);
+    padding: 6px;
+    border-radius: inherit;
+}
+
+.site-main .headphone-page .bottom-row .headphone-description {
+    display: grid;
+    place-items: end;
+}
+
+.site-main .headphone-page .bottom-row .headphone-description .description {
+    max-width: 300px;
+}
+
+.site-main .headphone-page .bottom-row .headphone-description .price {
+    display: inline-block;
+    margin-block-start: 12px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    font-size: 24px;
+}
+
+.site-main .headphone-page .bottom-row .headphone-description p {
+    max-height: 0;
+    clip-path: inset(0 0 100% 0);
+    transition: clip-path 0.8s ease-in-out, max-height 0.8s ease-in-out;
+}
+
+.site-main .headphone-page .bottom-row .headphone-description p.active {
+    clip-path: inset(0 0 0 0);
+}
+
+@media (min-width: 768px) {
+    .site-main .headphone-page .title-wrapper .headphone-image {
+        transform: translateX(var(--right, 0px)) scale(0.085);
+    }
+
+    .site-main .headphone-page .variant-panel .variant-card img {
+        display: none;
+    }
+}
+
+@media (max-width: 900px) {
+    .site-main .headphone-page .bottom-row .headphone-description {
+        flex: 0 0 100%;
+        max-width: 100%;
+        place-items: initial;
+    }
+
+    .site-main .headphone-page .bottom-row .headphone-description .description {
+        max-width: initial;
+    }
+}
+
+@media (max-width: 768px) {
+    .site-main .headphone-page .color-panel .btn {
+        width: 26px;
+        height: 26px;
+    }
+
+    .site-main .headphone-page .variant-panel .variant-card {
+        width: 48px;
+        height: 48px;
+    }
+
+    .site-main .headphone-page .bottom-row .navigation-btns .btn {
+        height: 32px;
+        padding-inline: 12px;
+    }
+
+    .site-main .headphone-page .title-wrapper .headphone-image {
+        transform: translateY(clamp(-700px, -80vh, -350px)) rotate(90deg);
+    }
+}
+
+@media (max-width: 480px) {
+    .main .site-loader .logo {
+        height: 26px;
+    }
+
+    .site-main .headphone-page .bottom-row .headphone-description p {
+        font-size: 14px;
+    }
+
+    .site-main .headphone-page .bottom-row .headphone-description .price {
+        font-size: 20px;
+        margin-block-start: 8px;
+    }
+
+    .site-main .headphone-page .bottom-row .headphone-content h2 {
+        font-size: 18px;
+    }
+
+    .site-main .headphone-page .first-col,
+    .site-main .headphone-page .variant-panel {
+        display: none;
+    }
+
+    .site-main .site-header .header-wrapper .btn-wrapper {
+        gap: 6px;
+    }
+
+    .site-main .site-header .header-wrapper .menu-btn .icon img,
+    .site-main .site-header .header-wrapper .btn-wrapper img {
+        width: 18px;
+        height: 18px;
+    }
+
+    .site-main .site-header .header-wrapper .menu-btn {
+        font-size: 12px;
+    }
+
+    .site-main .headphone-page .bottom-row .navigation-btns .btn img {
+        width: 28px;
+        height: 28px;
+    }
+
+    .site-main .headphone-page .bottom-row .navigation-btns {
+        gap: 8px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
